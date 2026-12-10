@@ -1,0 +1,5 @@
+name = "technoseason-orders"
+main = "worker.mjs"
+compatibility_date = "2026-12-10"
+[vars]
+ALLOWED_ORIGIN = "https://danil10525.github.io"

@@ -24,13 +24,8 @@
 <small>ТЕХНИКА В РАБОТУ</small>
 </span>
 </a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">☰</button>
-<nav id="main-menu" class="menu">
-<a href="index.html" aria-current="page">Главная</a>
-<a href="summer.html">Летние работы</a>
-<a href="winter.html">Зимние работы</a>
-<a href="rent.html">Условия аренды</a>
-</nav>
+<label class="season-toggle"><span>☀ Лето</span><input type="checkbox" role="switch" aria-label="Зимний сезон" data-season-switch><span class="toggle-track" aria-hidden="true"></span><span>❄ Зима</span></label><button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">☰</button>
+<nav id="main-menu" class="menu"><a href="index.html" aria-current="page">Главная</a><a href="manipulator.html">Манипулятор</a><a href="crane.html">Автокран</a><a href="rent.html">Условия аренды</a></nav>
 <button class="button" data-modal>Подобрать технику ↗</button>
 </div>
 </header>
@@ -39,8 +34,8 @@
 <section class="hero">
 <div>
 <span class="eyebrow">Аренда строительной техники</span>
-<h1>Аренда спецтехники<br>в Нижнем Новгороде</h1>
-<p class="lead">Летом — копать, грузить и строить. Зимой — расчищать, вывозить и поддерживать работу площадки. Выберите сезон — найдите машину под свою задачу.</p>
+<h1>Аренда строительной техники</h1>
+<p class="lead" id="season-hero-text">Летом — копать, грузить и строить. Зимой — расчищать, вывозить и поддерживать работу площадки. Выберите сезон — найдите машину под свою задачу.</p>
 <div class="actions">
 <a class="button" href="#catalog">Выбрать технику ↓</a>
 <a class="button ghost" href="rent.html">Как арендовать</a>
@@ -48,7 +43,7 @@
 <p class="micro">Экскаваторы · погрузчики · катки · самосвалы</p>
 </div>
 <div class="hero-visual">
-<img src="img/excavator.svg" alt="Экскаватор для земляных работ">
+<img id="season-hero-image" src="img/site.png" alt="Строительная техника на летней площадке">
 <span class="visual-tag">☀ Летом строим. ❄ Зимой расчищаем.</span>
 </div>
 </section>
@@ -76,16 +71,13 @@
 </div>
 <p>Начните с времени года. Мы покажем технику для характерных сезонных задач.</p>
 </div>
-<div class="season-tabs" role="tablist" aria-label="Сезон работ">
-<button id="tab-summer" role="tab" aria-selected="true" aria-controls="panel-summer" data-season="summer" tabindex="0">☀ Лето</button>
-<button id="tab-winter" role="tab" aria-selected="false" aria-controls="panel-winter" data-season="winter" tabindex="-1">❄ Зима</button>
-</div>
+<label class="season-toggle"><span>☀ Лето</span><input type="checkbox" role="switch" aria-label="Зимний сезон" data-season-switch><span class="toggle-track" aria-hidden="true"></span><span>❄ Зима</span></label>
 <section class="season-panel" id="panel-summer" role="tabpanel" aria-labelledby="tab-summer" tabindex="0">
 <p class="catalog-note">Земляные работы, погрузка материалов и подготовка покрытия.</p>
 <div class="cards">
 <article class="card" data-season="summer">
 <div class="card-visual">
-<img src="img/excavator.svg" alt="Иллюстрация: гусеничный экскаватор">
+<img src="img/excavator-photo.png" alt="Иллюстрация: гусеничный экскаватор">
 <span class="badge">Летние работы</span>
 </div>
 <div class="card-body">
@@ -104,7 +96,7 @@
 </article>
 <article class="card" data-season="summer">
 <div class="card-visual">
-<img src="img/loader.svg" alt="Иллюстрация: фронтальный погрузчик">
+<img src="img/loader-photo.png" alt="Иллюстрация: фронтальный погрузчик">
 <span class="badge">Летние работы</span>
 </div>
 <div class="card-body">
@@ -123,7 +115,7 @@
 </article>
 <article class="card" data-season="summer">
 <div class="card-visual">
-<img src="img/roller.svg" alt="Иллюстрация: дорожный каток">
+<img src="img/roller-photo.png" alt="Иллюстрация: дорожный каток">
 <span class="badge">Летние работы</span>
 </div>
 <div class="card-body">
@@ -147,14 +139,14 @@
 <div class="cards">
 <article class="card" data-season="winter">
 <div class="card-visual">
-<img src="img/snowplow.svg" alt="Иллюстрация: погрузчик со снежным отвалом">
+<img src="img/snow-loader.png" alt="Иллюстрация: погрузчик со снежным отвалом">
 <span class="badge">Зимние работы</span>
 </div>
 <div class="card-body">
 <span class="task">Уборка снега</span>
-<h3>Погрузчик со снежным отвалом</h3>
+<h3>Мини-погрузчик для уборки снега</h3>
 <p>Расчистка парковок, дворов и подъездных путей после снегопада.</p>
-<div class="spec">Отвал 2,5 м · полный привод</div>
+<div class="spec">Ковш · компактные размеры</div>
 <div class="card-bottom">
 <div class="price">
 <strong>14 000 ₽</strong>
@@ -166,7 +158,7 @@
 </article>
 <article class="card" data-season="winter">
 <div class="card-visual">
-<img src="img/truck.svg" alt="Иллюстрация: самосвал для вывоза снега">
+<img src="img/snow-truck.png" alt="Иллюстрация: самосвал для вывоза снега">
 <span class="badge">Зимние работы</span>
 </div>
 <div class="card-body">
@@ -185,14 +177,14 @@
 </article>
 <article class="card" data-season="winter">
 <div class="card-visual">
-<img src="img/generator.svg" alt="Иллюстрация: дизельный генератор">
+<img src="img/generator-photo.png" alt="Иллюстрация: дизельный генератор">
 <span class="badge">Зимние работы</span>
 </div>
 <div class="card-body">
 <span class="task">Питание оборудования</span>
-<h3>Дизельный генератор</h3>
+<h3>Генератор</h3>
 <p>Временное электроснабжение площадки. Подбор мощности по нагрузке.</p>
-<div class="spec">Мощность 50 кВт · 380 В</div>
+<div class="spec">Мощность и тип топлива — по запросу</div>
 <div class="card-bottom">
 <div class="price">
 <strong>6 000 ₽</strong>
@@ -210,7 +202,7 @@
 </div>
 </div>
 </section>
-<section class="band section">
+<section class="section"><div class="container"><span class="eyebrow">Круглый год</span><h2>Подъём и перевозка грузов</h2><div class="service-cards"><article class="card"><img class="service-card-photo" src="img/manipulator.png" alt="Услуги манипулятора"><div class="card-body"><h3>Услуги манипулятора</h3><p>Доставка строительных материалов с погрузкой и разгрузкой.</p><a class="button ghost" href="manipulator.html">Подробнее →</a></div></article><article class="card"><img class="service-card-photo" src="img/crane.png" alt="Аренда автокрана"><div class="card-body"><h3>Аренда автокрана</h3><p>Подъём конструкций и оборудования на объекте.</p><a class="button ghost" href="crane.html">Подробнее →</a></div></article></div></div></section><section class="band section">
 <div class="container">
 <span class="eyebrow">Порядок работы</span>
 <h2>От задачи до выхода на объект</h2>
@@ -243,7 +235,7 @@
 <p>Разработка грунта и подготовка котлована. До начала работ проверьте расположение подземных коммуникаций.</p>
 <button class="button" data-modal>Обсудить задачу</button>
 </div>
-<img src="img/excavator.svg" alt="Подготовить участок летом">
+<img src="img/excavator-photo.png" alt="Подготовить участок летом">
 </article>
 <article class="slide " aria-hidden="true">
 <div>
@@ -251,7 +243,7 @@
 <p>Расчистка подъездов к зданиям. Продумайте место складирования или вывоз снега.</p>
 <button class="button" data-modal>Обсудить задачу</button>
 </div>
-<img src="img/snowplow.svg" alt="Открыть проезд зимой">
+<img src="img/snow-loader.png" alt="Открыть проезд зимой">
 </article>
 <article class="slide " aria-hidden="true">
 <div>
@@ -259,7 +251,7 @@
 <p>Уплотнение после планировки. Тип техники зависит от материала и толщины слоя.</p>
 <button class="button" data-modal>Обсудить задачу</button>
 </div>
-<img src="img/roller.svg" alt="Подготовить основание">
+<img src="img/roller-photo.png" alt="Подготовить основание">
 </article>
 <div class="carousel-controls">
 <button data-prev aria-label="Предыдущий слайд">←</button>
@@ -296,7 +288,7 @@
 </div>
 <div>
 <b>Каталог</b>
-<a href="summer.html">Для летних работ</a>
+<a href="manipulator.html">Манипулятор</a><a href="crane.html">Автокран</a><a href="summer.html">Для летних работ</a>
 <a href="winter.html">Для зимних работ</a>
 </div>
 <div>
@@ -314,12 +306,12 @@
 <p class="micro">Укажите задачу и срок аренды.</p>
 <form class="form" data-order-form>
 <label for="modal-machine">Техника<select id="modal-machine" name="machine">
-<option value="excavator">Гусеничный экскаватор</option>
+<option value="manipulator">Манипулятор</option><option value="crane">Автокран</option><option value="excavator">Гусеничный экскаватор</option>
 <option value="loader">Фронтальный погрузчик</option>
 <option value="roller">Дорожный каток</option>
-<option value="snowplow">Погрузчик со снежным отвалом</option>
+<option value="snowplow">Мини-погрузчик для уборки снега</option>
 <option value="truck">Самосвал для вывоза снега</option>
-<option value="generator">Дизельный генератор</option>
+<option value="generator">Генератор</option>
 </select>
 </label>
 <div class="form-grid">
@@ -340,13 +332,13 @@
 <span class="micro">Доставка и дополнительные работы не включены.</span>
 </div>
 <label class="consent">
-<input type="checkbox" required>Это учебная форма. Я понимаю, что заявка не отправляется.</label>
-<button class="button">Проверить заявку →</button>
-<p class="form-result" role="status">
+<input type="checkbox" required>Согласен на передачу имени, телефона и данных заявки владельцу сайта через Telegram для обработки обращения.</label>
+<button class="button">Отправить заявку →</button>
+<label class="form-trap" aria-hidden="true">Оставьте поле пустым<input name="website" tabindex="-1" autocomplete="off"></label><p class="form-result" role="status">
 </p>
 </form>
 </dialog>
-<script src="js/main.js">
+<script src="js/config.js"></script><script src="js/main.js">
 </script>
 </body>
 </html>

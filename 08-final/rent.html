@@ -24,13 +24,8 @@
 <small>ТЕХНИКА В РАБОТУ</small>
 </span>
 </a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">☰</button>
-<nav id="main-menu" class="menu">
-<a href="index.html">Главная</a>
-<a href="summer.html">Летние работы</a>
-<a href="winter.html">Зимние работы</a>
-<a href="rent.html" aria-current="page">Условия аренды</a>
-</nav>
+<label class="season-toggle"><span>☀ Лето</span><input type="checkbox" role="switch" aria-label="Зимний сезон" data-season-switch><span class="toggle-track" aria-hidden="true"></span><span>❄ Зима</span></label><button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">☰</button>
+<nav id="main-menu" class="menu"><a href="index.html">Главная</a><a href="manipulator.html">Манипулятор</a><a href="crane.html">Автокран</a><a href="rent.html" aria-current="page">Условия аренды</a></nav>
 <button class="button" data-modal>Подобрать технику ↗</button>
 </div>
 </header>
@@ -50,12 +45,12 @@
 <h2>Заявка на подбор</h2>
 <form class="form" data-order-form>
 <label for="page-machine">Техника<select id="page-machine" name="machine">
-<option value="excavator">Гусеничный экскаватор</option>
+<option value="manipulator">Манипулятор</option><option value="crane">Автокран</option><option value="excavator">Гусеничный экскаватор</option>
 <option value="loader">Фронтальный погрузчик</option>
 <option value="roller">Дорожный каток</option>
-<option value="snowplow">Погрузчик со снежным отвалом</option>
+<option value="snowplow">Мини-погрузчик для уборки снега</option>
 <option value="truck">Самосвал для вывоза снега</option>
-<option value="generator">Дизельный генератор</option>
+<option value="generator">Генератор</option>
 </select>
 </label>
 <div class="form-grid">
@@ -76,9 +71,9 @@
 <span class="micro">Доставка и дополнительные работы не включены.</span>
 </div>
 <label class="consent">
-<input type="checkbox" required>Это учебная форма. Я понимаю, что заявка не отправляется.</label>
-<button class="button">Проверить заявку →</button>
-<p class="form-result" role="status">
+<input type="checkbox" required>Согласен на передачу имени, телефона и данных заявки владельцу сайта через Telegram для обработки обращения.</label>
+<button class="button">Отправить заявку →</button>
+<label class="form-trap" aria-hidden="true">Оставьте поле пустым<input name="website" tabindex="-1" autocomplete="off"></label><p class="form-result" role="status">
 </p>
 </form>
 </div>
@@ -116,7 +111,7 @@
 <h3 style="margin-top:30px">Подготовьте информацию</h3>
 <p>Адрес, описание работ, объём, состояние подъезда и желаемый график. Уточните, нужен ли оператор и какое оборудование требуется.</p>
 <h3>Демонстрационный режим</h3>
-<p>Сайт создан для учебного задания. Форма проверяет поля в браузере и не отправляет данные. Расчёт не является коммерческим предложением.</p>
+<p>Сайт создан для учебного задания. Отправка доступна после подключения обработчика Telegram. Расчёт не является коммерческим предложением.</p>
 </div>
 </div>
 </section>
@@ -132,7 +127,7 @@
 </div>
 <div>
 <b>Каталог</b>
-<a href="summer.html">Для летних работ</a>
+<a href="manipulator.html">Манипулятор</a><a href="crane.html">Автокран</a><a href="summer.html">Для летних работ</a>
 <a href="winter.html">Для зимних работ</a>
 </div>
 <div>
@@ -150,12 +145,12 @@
 <p class="micro">Укажите задачу и срок аренды.</p>
 <form class="form" data-order-form>
 <label for="modal-machine">Техника<select id="modal-machine" name="machine">
-<option value="excavator">Гусеничный экскаватор</option>
+<option value="manipulator">Манипулятор</option><option value="crane">Автокран</option><option value="excavator">Гусеничный экскаватор</option>
 <option value="loader">Фронтальный погрузчик</option>
 <option value="roller">Дорожный каток</option>
-<option value="snowplow">Погрузчик со снежным отвалом</option>
+<option value="snowplow">Мини-погрузчик для уборки снега</option>
 <option value="truck">Самосвал для вывоза снега</option>
-<option value="generator">Дизельный генератор</option>
+<option value="generator">Генератор</option>
 </select>
 </label>
 <div class="form-grid">
@@ -176,13 +171,13 @@
 <span class="micro">Доставка и дополнительные работы не включены.</span>
 </div>
 <label class="consent">
-<input type="checkbox" required>Это учебная форма. Я понимаю, что заявка не отправляется.</label>
-<button class="button">Проверить заявку →</button>
-<p class="form-result" role="status">
+<input type="checkbox" required>Согласен на передачу имени, телефона и данных заявки владельцу сайта через Telegram для обработки обращения.</label>
+<button class="button">Отправить заявку →</button>
+<label class="form-trap" aria-hidden="true">Оставьте поле пустым<input name="website" tabindex="-1" autocomplete="off"></label><p class="form-result" role="status">
 </p>
 </form>
 </dialog>
-<script src="js/main.js">
+<script src="js/config.js"></script><script src="js/main.js">
 </script>
 </body>
 </html>
